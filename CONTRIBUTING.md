@@ -55,6 +55,12 @@ Instagram Web modifie régulièrement son DOM. Si un élément n’est plus filt
 
 Ce projet est développé et maintenu avec l’aide de **Gemini** et **Claude**. Les contributions humaines comme celles assistées par IA sont les bienvenues tant qu’elles respectent l’ensemble des règles ci-dessus et passent la CI.
 
+Pour créditer les co-auteurs dans GitHub lors d’un commit assisté :
+```text
+Co-authored-by: Claude <noreply@anthropic.com>
+Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
+```
+
 ---
 
 ## Licence
