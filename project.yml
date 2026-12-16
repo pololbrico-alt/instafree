@@ -1,0 +1,85 @@
+name: InstaFree
+
+options:
+  bundleIdPrefix: org.instafree
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+
+targets:
+  InstaFree:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+    resources:
+      - path: Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.instafree.app
+        PRODUCT_NAME: InstaFree
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_PREVIEWS: YES
+
+  InstaFreeTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/InstaFreeTests
+    dependencies:
+      - target: InstaFree
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.instafree.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+
+  InstaFreeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/InstaFreeUITests
+    dependencies:
+      - target: InstaFree
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.instafree.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: InstaFree
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  InstaFree:
+    build:
+      targets:
+        InstaFree: all
+        InstaFreeTests: [test]
+        InstaFreeUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: InstaFreeTests
+          parallelizable: false
+        - name: InstaFreeUITests
+          parallelizable: false
+    archive:
+      config: Release
