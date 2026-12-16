@@ -54,9 +54,11 @@ final class WebSessionManager {
         wv.overrideUserInterfaceStyle = .dark
         wv.allowsBackForwardNavigationGestures = true
         wv.customUserAgent = preferences.userAgentMode.userAgentString
+        #if DEBUG
         if #available(iOS 16.4, *) {
             wv.isInspectable = true
         }
+        #endif
 
         self.webView = wv
         self.coordinator = InstagramWebCoordinator(preferences: preferences, scrollTracker: scrollTracker)
@@ -160,8 +162,6 @@ final class WebSessionManager {
             injectionTime: .atDocumentEnd,
             forMainFrameOnly: false
         ))
-
-        webView.configuration.mediaTypesRequiringUserActionForPlayback = preferences.disableVideoAutoplay ? .all : []
     }
 
     /// Applies User-Agent change and reloads the active page cleanly.

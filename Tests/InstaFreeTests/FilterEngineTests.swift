@@ -13,6 +13,7 @@ final class FilterEngineTests: XCTestCase {
         let script = FilterEngine.buildFilterScript(preferences: snapshot)
         XCTAssertTrue(script.contains("window.__instafreeFiltersActive = false"))
         XCTAssertTrue(script.contains("st.remove()"))
+        XCTAssertTrue(script.contains("removeProperty('overscroll-behavior-y')"))
         XCTAssertFalse(script.contains("MutationObserver"))
     }
 

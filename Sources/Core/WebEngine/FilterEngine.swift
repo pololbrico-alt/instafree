@@ -29,6 +29,8 @@ enum FilterEngine {
                 el.style.removeProperty('display');
                 el.removeAttribute('data-instafree-hidden');
               });
+              if (document.documentElement) document.documentElement.style.removeProperty('overscroll-behavior-y');
+              if (document.body) document.body.style.removeProperty('overscroll-behavior-y');
             })();
             """
         }
