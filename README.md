@@ -71,3 +71,9 @@ Sources/
 1. Récupère **`InstaFree-unsigned.ipa`** dans les *Artifacts* (ou *Releases*) du workflow GitHub Actions [`build-ipa.yml`](.github/workflows/build-ipa.yml).
 2. Installe-la sur ton iPhone avec `iloader` / `SideStore` en utilisant ton Apple ID habituel (**ne change pas le Bundle ID `org.instafree.app`**).
 3. Lors des futures mises à jour, **installe la nouvelle `.ipa` directement par-dessus l’application existante** avec le **même Apple ID** (sans la désinstaller avant) : iOS conserve le conteneur `WKWebsiteDataStore.default()`, donc ta connexion Instagram reste intacte.
+
+---
+
+## Contribuer
+
+Les contributions (correctifs de filtres DOM, améliorations UI, tests) sont les bienvenues. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) pour les règles du projet (zéro scraping, zéro dépendance tierce, respect de `ThemeTokens.swift` et compatibilité `iloader`).
