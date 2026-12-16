@@ -77,3 +77,9 @@ Sources/
 ## Contribuer
 
 Les contributions (correctifs de filtres DOM, améliorations UI, tests) sont les bienvenues. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) pour les règles du projet (zéro scraping, zéro dépendance tierce, respect de `ThemeTokens.swift` et compatibilité `iloader`).
+
+### Contributeurs & Crédits
+
+- **pololbrico-alt** — Direction produit, conception et maintenance
+- **Gemini** — Architecture, développement SwiftUI/WebKit, tests et CI
+- **Claude** — Contributions et accompagnement au projet

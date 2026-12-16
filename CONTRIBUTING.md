@@ -51,6 +51,12 @@ Instagram Web modifie régulièrement son DOM. Si un élément n’est plus filt
 
 ---
 
+## Crédits & Contributions IA
+
+Ce projet est développé et maintenu avec l’aide de **Gemini** et **Claude**. Les contributions humaines comme celles assistées par IA sont les bienvenues tant qu’elles respectent l’ensemble des règles ci-dessus et passent la CI.
+
+---
+
 ## Licence
 
 En contribuant à ce dépôt, tu acceptes que tes contributions soient publiées sous la licence [Unlicense](LICENSE) (domaine public).
