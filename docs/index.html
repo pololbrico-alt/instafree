@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaFree — Instagram iOS calme, sombre et anti-dumbscrolling</title>
+  <meta name="description" content="Application iOS native SwiftUI + WKWebView conçue pour retrouver l'essentiel d'Instagram Web dans une interface sombre (#080808), éditoriale et sans dumbscrolling.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        InstaFree
+        <span class="badge">iOS 17+</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#installation">Installation</a>
+        <a href="#limites">Limites</a>
+        <a href="https://github.com/pololbrico-alt/instafree" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">SwiftUI + WKWebView · Zéro dépendance tierce</p>
+        <h1>Instagram sans le bruit.<br>Sombre, calme, maîtrisé.</h1>
+        <p>
+          InstaFree encapsule Instagram Web dans une interface iOS native épurée (<code>#080808</code>) avec blocage du flux infini Reels, jauge anti-dumbscrolling et filtres modulaires.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="https://github.com/pololbrico-alt/instafree/releases" target="_blank" rel="noopener">
+            Télécharger InstaFree-unsigned.ipa
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/pololbrico-alt/instafree" target="_blank" rel="noopener">
+            Code source sur GitHub
+          </a>
+        </div>
+        <div class="meta-pills">
+          <span>Bundle ID : <code>org.instafree.app</code></span>
+          <span>iPhone · iOS 17.0+</span>
+          <span>Licence Unlicense (Domaine public)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonctionnalites">
+      <div class="container">
+        <h2 class="section-title">Fonctionnalités principales</h2>
+        <p class="section-subtitle">Conçu pour garder le contrôle de ton attention sans sacrifier tes messages ni tes publications.</p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Zéro Flashbang (#080808)</h3>
+            <p>Écran de lancement sombre, <code>WKWebView</code> non opaque et script <code>.atDocumentStart</code> forçant <code>color-scheme: dark</code> dès la première frame.</p>
+          </article>
+
+          <article class="card">
+            <h3>Session persistante officielle</h3>
+            <p>Connexion directe sur <code>instagram.com</code> via <code>WKWebsiteDataStore.default()</code>. Aucun mot de passe, cookie ou token n'est lu ni collecté.</p>
+          </article>
+
+          <article class="card">
+            <h3>Navigation plein écran</h3>
+            <p>Barre native à 5 onglets (Accueil, Recherche, Publier, Messages, Profil) avec haptique léger, swipe retour et masquage automatique au clavier.</p>
+          </article>
+
+          <article class="card">
+            <h3>Anti-dumbscrolling</h3>
+            <p>Blocage du flux infini <code>/reels/</code> tout en gardant la lecture des <code>/reel/&lt;ID&gt;</code> partagés par tes amis, avec jauge progressive dès le 1er scroll.</p>
+          </article>
+
+          <article class="card">
+            <h3>Réglages &amp; Mode Brut</h3>
+            <p>Appui long sur Profil pour accéder aux filtres modulaires, au switch User-Agent, à la console de diagnostic et au <strong>Mode Brut</strong> (kill-switch en 1 tap).</p>
+          </article>
+
+          <article class="card">
+            <h3>Liens externes maîtrisés</h3>
+            <p>Les liens sortants s'ouvrent dans un <code>SFSafariViewController</code> sombre intégré sans jamais quitter InstaFree.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="installation">
+      <div class="container">
+        <h2 class="section-title">Installer &amp; mettre à jour via iloader</h2>
+        <p class="section-subtitle">100 % gratuit avec ton Apple ID habituel, sans perdre ta session lors des mises à jour.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Récupérer l'IPA</h3>
+              <p>Télécharge <code>InstaFree-unsigned.ipa</code> depuis les <a href="https://github.com/pololbrico-alt/instafree/releases" target="_blank" rel="noopener" style="text-decoration:underline;">Releases</a> ou les Artifacts GitHub Actions.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Installer sur iPhone</h3>
+              <p>Sideload l'application avec <code>iloader</code> ou <code>SideStore</code> en utilisant ton Apple ID habituel. Conserve le Bundle ID <code>org.instafree.app</code>.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Mettre à jour sans reconnexion</h3>
+              <p>Installe la nouvelle <code>.ipa</code> directement par-dessus l'existante avec le même Apple ID : iOS préserve <code>WKWebsiteDataStore.default()</code> et ta session reste intacte.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="limites">
+      <div class="container">
+        <h2 class="section-title">Limites techniques assumées</h2>
+        <p class="section-subtitle">Transparence totale sur ce qu'une application basée sur WKWebView peut et ne peut pas faire.</p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Pas de notifications push</h3>
+            <p>iOS suspend <code>WKWebView</code> en arrière-plan et n'autorise pas Web Push pour un compte Instagram personnel. Aucun polling en arrière-plan.</p>
+          </article>
+
+          <article class="card">
+            <h3>Filtres DOM expérimentaux</h3>
+            <p>Les filtres Sponsorisé / Compteurs s'appuient sur des libellés et attributs ARIA susceptibles d'évoluer. Le Mode Brut permet de tout désactiver instantanément.</p>
+          </article>
+
+          <article class="card">
+            <h3>Compression serveur</h3>
+            <p>Le sélecteur iOS natif n'ajoute aucune recompression locale, mais Instagram Web applique sa propre compression côté serveur lors de l'envoi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>InstaFree — Domaine public (Unlicense)</span>
+      <div class="footer-links">
+        <a href="https://github.com/pololbrico-alt/instafree" target="_blank" rel="noopener">Dépôt GitHub</a>
+        <a href="https://github.com/pololbrico-alt/instafree/actions" target="_blank" rel="noopener">GitHub Actions</a>
+        <a href="https://github.com/pololbrico-alt/instafree/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
