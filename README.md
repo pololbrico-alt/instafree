@@ -82,3 +82,4 @@ Les contributions (correctifs de filtres DOM, améliorations UI, tests) sont les
 
 - **pololbrico-alt** — Direction produit, conception et maintenance
 - **Gemini** — Architecture, développement SwiftUI/WebKit, tests et CI
+- **Claude** — Contributions et accompagnement au projet
