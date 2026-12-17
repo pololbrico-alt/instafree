@@ -3,6 +3,7 @@ import UIKit
 import WebKit
 
 /// Weak proxy preventing retain cycles with WKUserContentController.
+@MainActor
 private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
     private weak var delegate: WKScriptMessageHandler?
 
@@ -18,7 +19,7 @@ private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
 /// Coordinates WKNavigationDelegate, WKUIDelegate, KVO observers,
 /// pull-to-refresh, and scroll tracking for the single persistent WKWebView.
 @MainActor
-final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, UIScrollViewDelegate {
+final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private let preferences: AppPreferences
     private let scrollTracker: ScrollAwarenessTracker
 
@@ -29,6 +30,8 @@ final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
     private var loadingObservation: NSKeyValueObservation?
     private var canGoBackObservation: NSKeyValueObservation?
     private var urlObservation: NSKeyValueObservation?
+    private var contentOffsetObservation: NSKeyValueObservation?
+    private var lastObservedScrollY: CGFloat = 0
 
     private var lastSharedReelLockToastDate: Date = .distantPast
 
@@ -44,7 +47,6 @@ final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
 
         webView.navigationDelegate = self
         webView.uiDelegate = self
-        webView.scrollView.delegate = self
 
         let contentController = webView.configuration.userContentController
         contentController.removeScriptMessageHandler(forName: FilterEngine.messageHandlerName)
@@ -81,6 +83,15 @@ final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
             Task { @MainActor [weak self] in
                 guard let url = wv.url else { return }
                 self?.syncURLState(url)
+            }
+        }
+
+        // Observe contentOffset via KVO instead of hijacking WKWebView.scrollView.delegate,
+        // preserving WebKit's internal scroll/touch/zoom delegate chain on iOS.
+        contentOffsetObservation = webView.scrollView.observe(\.contentOffset, options: [.new]) { [weak self] scrollView, _ in
+            let offsetY = scrollView.contentOffset.y
+            Task { @MainActor [weak self] in
+                self?.handleScrollOffsetChange(offsetY)
             }
         }
     }
@@ -236,9 +247,14 @@ final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
         }
     }
 
-    // MARK: - UIScrollViewDelegate
+    // MARK: - Scroll Tracking (KVO)
 
-    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+    private func handleScrollOffsetChange(_ offsetY: CGFloat) {
+        if abs(offsetY - lastObservedScrollY) < 4 && offsetY > 16 {
+            return
+        }
+        lastObservedScrollY = offsetY
+
         // Skip scroll tracking on auth/login screens or single-reel locked views.
         if sessionManager?.isAuthScreen == true {
             scrollTracker.reset()
@@ -247,7 +263,7 @@ final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
         if let url = webView?.url, URLRouter.isSingleSharedReel(url) {
             return
         }
-        scrollTracker.handleScroll(offsetY: scrollView.contentOffset.y, sensitivity: preferences.scrollAwarenessLevel)
+        scrollTracker.handleScroll(offsetY: offsetY, sensitivity: preferences.scrollAwarenessLevel)
     }
 
     deinit {
@@ -255,5 +271,6 @@ final class InstagramWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
         loadingObservation?.invalidate()
         canGoBackObservation?.invalidate()
         urlObservation?.invalidate()
+        contentOffsetObservation?.invalidate()
     }
 }

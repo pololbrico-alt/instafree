@@ -134,10 +134,18 @@ struct MainShellView: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
-            isKeyboardVisible = true
+            DispatchQueue.main.async {
+                if !isKeyboardVisible {
+                    isKeyboardVisible = true
+                }
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-            isKeyboardVisible = false
+            DispatchQueue.main.async {
+                if isKeyboardVisible {
+                    isKeyboardVisible = false
+                }
+            }
         }
     }
 
